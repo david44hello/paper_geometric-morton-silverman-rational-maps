@@ -1,0 +1,39 @@
+declaration	paper_ref	comparator	status	summary
+MortonSilverman.sec2_eq1_telescoping	(1), second estimate (§2)	yes	PROVED	for d > 1, from |h(f y) - d h(y)| <= C: the limit lim h(f^n x)/d^n exists, the error is at most C/((d-1) d^n), and the limit satisfies H(f x) = d H(x) and vanishes on finite orbits.
+MortonSilverman.sec4_eq6	(6), first inequality (§4)	yes	PROVED	|S| <= sum_v R_v for nonnegative integers R_v, S = {R_v > 0}.
+MortonSilverman.sec4_eq8_tail	proof of (8), last sentence (§4)	yes	PROVED	every finite partial sum of sum_{j >= j0} d^{-j-1} R is at most R/((d-1) N), for d > 1, R >= 0, N >= 1 and d^{j0} >= N.
+MortonSilverman.sec6_eq12	(12) and its derivation (§6)	yes	PROVED	for d >= 1, kH > 0, 0 < c <= 1: 0 <= W(z_i) <= 4dkH with average >= (c/2)kH give at least eta N indices with W(z_i) >= eta k H, eta = c/(16d).
+MortonSilverman.sec7_derivative_dvd	proof of Lemma 7.2, first sentence (§7)	yes	PROVED	pi^a | w implies pi^a | pi dw/dpi in R[[pi]].
+MortonSilverman.sec7_rescaled_velocity	proof of Lemma 7.2, Y = aW + pi W' (§7)	yes	PROVED	pi d/dpi (pi^a W) = pi^a (a W + pi W').
+MortonSilverman.sec7_least_weights_sum	proof of Lemma 7.2, least weights (§7)	yes	PROVED	the sum of the n least weights in 0, 1, 1, 2, 2, ... is floor(n^2/4).
+MortonSilverman.sec7_least_weights_le	proof of Lemma 7.2, least weights (§7)	yes	PROVED	n distinct monomials W^i Y^j with j <= 1 have total weight at least floor(n^2/4).
+MortonSilverman.sec7_excess	proof of Lemma 7.2, last paragraph (§7)	yes	PROVED	floor(n^2/4) - n(n-1)/4 is n/4 (n even), (n-1)/4 (n odd), and >= n/6 for n >= 2.
+MortonSilverman.cluster_det_dvd	proof of Lemma 7.2, estimate by clusters (§7)	yes	PROVED	over any commutative ring, with congruences of w mod pi^a carried to y and rows of degree <= 1 in y, pi^(sum_{1<=a<=A} sum_U floor(n_U^2/4)) divides the evaluation determinant (levels truncated at A).
+MortonSilverman.lemma_7_2	Lemma 7.2, (14) (§7)	yes	PROVED	the divisibility above and 12 K >= 6 sum_{i<j} lambda_A(z_i,z_j) + 2 B_A(I), levels truncated at A.
+MortonSilverman.lemma_7_2_series	Lemma 7.2, (14) (§7)	yes	PROVED	over formal power series with y = pi dw/dpi, distinct w_i and nonzero determinant, with actual orders: ord Delta >= (1/2) sum_{i<j} ord(w_i - w_j) + (1/6) B(I), B(I) taken where it no longer changes.
+MortonSilverman.sec8_discard_count	proof of Proposition 8.1, discarded indices (§8)	yes	PROVED	(number of indices with more than t incompatible neighbours) * (t+1) <= number of ordered incompatible pairs.
+MortonSilverman.sec8_eq17_local	(17), local form (§8)	yes	PROVED	depths W_i <= A toward b centers; two points toward the same center agree mod pi^(smaller integer depth): sum_i W_i <= B_A(I) + A b + n.
+MortonSilverman.sec8_selection	proof of Proposition 8.1, last paragraph (§8)	yes	PROVED	symmetric compatibility; no l mutually compatible remaining rows independent in dimension l; at most m incompatible neighbours each: a nonzero functional vanishes on all but at most (l-1) m of the remaining rows.
+MortonSilverman.sec9_Q_ne_zero	§9, first paragraph	yes	PROVED	P and Q not both zero, deg P <= M, more than M distinct z_i with P(z_i) + Q(z_i) dz_i = 0: Q is nonzero; if deg Q <= M - 2, omitting the roots of Q loses at most M - 2 indices.
+MortonSilverman.sec9_gap_pigeonhole	§9, second paragraph	yes	PROVED	among >= eta N/4 increasing indices below N, J >= 16/eta, eta N >= 16: some gap 1 <= j <= J occurs >= eta N/(8J) times.
+MortonSilverman.sec9_riccati	proof of Lemma 9.1, Moebius flow (§9)	yes	PROVED	derivative identity: at t with v(t) != 0, (u,v)' = ((b/2) u + a v, -c u - (b/2) v) gives (u/v)' = a + b (u/v) + c (u/v)^2 (the Moebius flow step; the flow itself is not constructed).
+MortonSilverman.sec10_coeff_ne_zero	§10, nonzero coefficient	yes	PROVED	2(a^n - a^m) and 2(a^n + a^m) are nonzero for |a| >= 2, n > m >= 0.
+MortonSilverman.sec10_index_lower	§10, index of Gamma_1(r)	yes	PROVED	(1/2) r^2 prod_{p | r} (1 - p^{-2}) >= r^2/4 (the paper's >> r^2).
+MortonSilverman.sec10_card_closure_le	§10, last sentence	yes	PROVED	in an abelian group, P of order r and Q with [2]Q = 0 generate a finite group of order at most 2r.
+MortonSilverman.sec11_exists_iterate_eq	§11, first paragraph	yes	PROVED	a finite orbit of size at most T has f^i(x) = f^j(x) for some 0 <= i < j <= T.
+MortonSilverman.sec11_sum_le	§11, display	yes	PROVED	sum_{0<=i<j<=T} (d^i + d^j) <= 2 T^2 d^T for d >= 1.
+MortonSilverman.sec11_card_solutions_le	§11, first paragraph	yes	PROVED	for a rational map of degree d >= 2 over an algebraically closed field and i < j, f^i(x) = f^j(x) has at most d^i + d^j solutions in P^1.
+MortonSilverman.theoremA_count_of_orbit_bound	Theorem A, second inequality (§11)	yes	PROVED GIVEN the orbit bound of Theorem A (premise hP)	for a rational map of degree d >= 2 over an algebraically closed field: every set of points with orbits finite of size at most T is finite, of size at most 2 T^2 d^T.
+MortonSilverman.sec11_orbit_lt_of_sec3	§11, first sentence (orbit bound of Theorem A)	yes	PROVED GIVEN the assertion of §3 (premise hsec3) and [CS] Proposition 1.2(4) (premise hzero)	for an arbitrary function h-hat: a point with finite orbit (hfin) along which h-hat vanishes (hzero), to which §3 applies (hsec3), has orbit size less than N (last step of the non-flexible orbit bound).
+MortonSilverman.sec11_theoremB_of_sec3	Theorem B from §3 (§11)	yes	PROVED GIVEN the assertion of §3 (premise hsec3) and [CS] Theorem 1.1(ii) (premise hequiv)	for an arbitrary function h-hat, d >= 2, N >= 1, h_mod > 0: h_mod/(N d^{N-1}) < h-hat(x) and d^{-e} h_mod <= h-hat(x) whenever e >= N - 1 + log_d N.
+-	Theorem A, orbit bound #O_f(x) <= T (§1)	no	not formalized	rests on the assertion of §3 and the flexible case of §10; not formalized here.
+-	Theorem B (§1)	no	not formalized	rests on the assertion of §3; not formalized here.
+-	assertion of §3 (impossibility of (3))	no	not formalized	the heart of the proof (§§3-9); enters the §11 rows only as premise hsec3.
+-	(1), first and third estimates; Lemma 2.1 (§2)	no	not formalized	rests on heights over function fields of curves and the critical-height comparison [I], [GOV]; not formalized here.
+-	(5) genus bound (§3)	no	not formalized	rests on the genus of curves; not formalized here.
+-	(7), (8) local potential theory (§4)	no	not formalized	rests on the Berkovich projective line; only the geometric tail is formalized.
+-	(9), (10) energy estimates (§5)	no	not formalized	rests on potential theory on the Berkovich tree; not formalized here.
+-	Lemma 6.1, (11) (§6)	no	not formalized	rests on local Lyapunov exponents on the Berkovich line; not formalized here.
+-	Lemma 7.1, (13) (§7)	no	not formalized	rests on line bundles and canonical divisors of curves; not formalized here.
+-	(18) and the isotriviality argument of Lemma 9.1 (§9)	no	not formalized	rests on isotriviality and the moduli space of rational maps; only the derivative identity of the Moebius flow is formalized.
+-	§10, flexible Lattes maps beyond the listed facts	no	not formalized	rests on Lattes maps and the gonality of modular curves [A]; not formalized here.

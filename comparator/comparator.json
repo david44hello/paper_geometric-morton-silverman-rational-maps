@@ -1,0 +1,40 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "MortonSilverman",
+  "definition_names": [],
+  "theorem_names": [
+    "MortonSilverman.sec2_eq1_telescoping",
+    "MortonSilverman.sec4_eq6",
+    "MortonSilverman.sec4_eq8_tail",
+    "MortonSilverman.sec6_eq12",
+    "MortonSilverman.sec7_derivative_dvd",
+    "MortonSilverman.sec7_rescaled_velocity",
+    "MortonSilverman.sec7_least_weights_sum",
+    "MortonSilverman.sec7_least_weights_le",
+    "MortonSilverman.sec7_excess",
+    "MortonSilverman.cluster_det_dvd",
+    "MortonSilverman.lemma_7_2",
+    "MortonSilverman.lemma_7_2_series",
+    "MortonSilverman.sec8_discard_count",
+    "MortonSilverman.sec8_selection",
+    "MortonSilverman.sec8_eq17_local",
+    "MortonSilverman.sec9_Q_ne_zero",
+    "MortonSilverman.sec9_gap_pigeonhole",
+    "MortonSilverman.sec9_riccati",
+    "MortonSilverman.sec10_coeff_ne_zero",
+    "MortonSilverman.sec10_index_lower",
+    "MortonSilverman.sec10_card_closure_le",
+    "MortonSilverman.sec11_exists_iterate_eq",
+    "MortonSilverman.sec11_sum_le",
+    "MortonSilverman.sec11_card_solutions_le",
+    "MortonSilverman.theoremA_count_of_orbit_bound",
+    "MortonSilverman.sec11_orbit_lt_of_sec3",
+    "MortonSilverman.sec11_theoremB_of_sec3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

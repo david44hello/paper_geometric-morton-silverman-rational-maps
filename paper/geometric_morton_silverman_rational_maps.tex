@@ -1,0 +1,471 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={The Geometric Morton-Silverman Conjecture Holds for All Rational Maps},
+  pdfauthor={Dave Goel}
+}
+
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\newcommand{\stmtname}{}
+\theoremstyle{plain}
+\newtheorem*{stmtplain}{\stmtname}
+\newenvironment{stmt}[2][]{\renewcommand{\stmtname}{#2}\if\relax\detokenize{#1}\relax\begin{stmtplain}\else\begin{stmtplain}[#1]\fi}{\end{stmtplain}}
+
+\title[The geometric Morton--Silverman conjecture]{The Geometric Morton--Silverman Conjecture Holds for All Rational Maps}
+\author{Dave Goel}
+\subjclass[2020]{Primary 37P35; Secondary 37P15, 37P30, 37P45}
+\keywords{uniform boundedness, preperiodic points, rational maps, function fields, gonality, canonical height, critical height, Latt\`es maps, isotriviality}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove geometric uniform boundedness for all rational maps of the projective line. Let \(K\) be the function field of a complex curve, let \(d\geq 2\), and let \(f\in K(z)\) be non-isotrivial of degree \(d\). The total number of preperiodic points \(x\in\mathbb P^1(\overline K)\) for which \(K(x)\) has gonality at most \(D\) is bounded solely in terms of \(d\) and \(D\). The map, its curve in moduli and the base field can all vary. This proves the geometric uniform boundedness conjecture of Ji and Xie in dimension one. More precisely, the sum of the tail length and eventual period of every such point is at most \(\exp(C_d D)\).
+
+Outside the flexible Latt\`es locus we also prove a dynamical Lang inequality. Every wandering point \(x\) with the same gonality constraint satisfies \(\widehat h_f(x)\geq d^{-\exp(C_d D)}h_{\mathrm{mod}}(f)\) for a fixed projective moduli height.
+
+The proof compares a determinant of orbit points and their first derivatives with an ordinary Vandermonde determinant. Non-archimedean expansion forces an excess of vanishing at bad places, measured by the critical height. The resulting interpolation identity would give a rational vector field compatible with an iterate, forcing isotriviality. Key steps of the proofs are verified in Lean.\footnotemark
+\end{abstract}
+\footnotetext{We verify in Lean 4, checked with lake comparator using nanoda 0.4.32, the estimate (14) of Lemma 7.2 for the determinant of positions and velocities, the local depth count (17) and the selection step in the proof of Proposition 8.1, the bound on the number of points of $\mathcal P_D(f)$ in Theorem A given the bound on orbit lengths, the final numerical steps of Theorem B and of the orbit bound in Theorem A outside the flexible Latt\`es case given the assertion of Section 3 and stated properties of the canonical height, and further elementary steps of Sections 2--10. The assertion of Section 3, the remaining geometric height and potential estimates of Sections 2--6, Lemma 7.1, the isotriviality argument of Lemma 9.1, the flexible Latt\`es case, and Theorems A and B themselves are not formalized. Lean source: \url{https://github.com/david44hello/paper_geometric-morton-silverman-rational-maps/tree/v1/lean}}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Uniformity over all curves in moduli}
+
+\begin{itemize}
+\tightlist
+\item
+  We bound the length of every finite orbit on the projective line by an exponential in the gonality of the field of the point, uniformly in the non-isotrivial map of given degree.
+\item
+  We deduce uniform boundedness even for the union of the preperiodic points over all extensions satisfying the gonality constraint.
+\item
+  For maps outside the flexible Latt\`es locus we also bound the duration of a segment of distinct points with small canonical heights. This gives a lower bound for the canonical height of every wandering point in the same range of fields.
+\end{itemize}
+
+Let \(K=\mathbb C(B)\) for a smooth projective irreducible curve \(B\). The gonality of a complex function field means the least degree of a nonconstant morphism from its smooth projective curve to \(\mathbb P^1\). Write \(\operatorname{gon}(L)\) for this integer. For \(f\in K(z)\) of degree \(d\ge2\) put
+\[
+ \mathcal P_D(f)=\{x\in\mathbb P^1(\overline K):\#\mathcal O_f(x)<\infty,\ 
+                          \operatorname{gon}(K(x))\le D\},\qquad
+ \mathcal O_f(x)=\{f^i(x):i\ge0\}.
+\]
+Here \(D\) is a positive integer. The map is non-isotrivial if it is not conjugate over \(\overline K\) to a map over \(\mathbb C\). The height \(h_{\mathrm{mod}}\) is obtained by fixing, for each \(d\), an affine embedding over \(\mathbb Q\) of the moduli space \(M_d\) of degree \(d\) rational maps up to conjugacy, then taking projective height. We use degrees on \(B\) and divide by the degree of an extension when computing heights over that extension. In particular \(h_{\mathrm{mod}}(f)>0\) for a non-isotrivial map, since the moduli map \(B\to M_d\) is nonconstant precisely when \(f\) is non-isotrivial (the \(\overline K\)-points of the geometric quotient \(M_d\) being conjugacy classes). Write \(\widehat h_f\) for the canonical height of Call and Silverman \cite{CS}.
+
+\begin{stmt}{Theorem A}
+There exists a constant \(C_d>0\) such that, for every non-isotrivial \(f\) of degree \(d\) over every \(K\) as above, with \(T=\lfloor\exp(C_d D)\rfloor\),
+\[
+ \#\mathcal O_f(x)\le T\quad (x\in\mathcal P_D(f)),\qquad
+ \#\mathcal P_D(f)\le 2T^2 d^T .
+\]
+\end{stmt}
+
+\begin{stmt}{Theorem B}
+Enlarging \(C_d\) if necessary (depending on \(d\) and the fixed embedding of \(M_d\)), for every such \(f\) outside the flexible Latt\`es locus and every \(x\) with infinite orbit and \(\operatorname{gon}(K(x))\le D\),
+\[
+ \widehat h_f(x)\ \ge\ d^{-\exp(C_dD)} h_{\mathrm{mod}}(f).
+\]
+\end{stmt}
+
+The first theorem answers \cite[{Conjecture 1.12}]{JX} for \(N=1\). The number-field conjecture of Morton and Silverman, recalled in \cite[{Conjecture 1.16}]{JX}, is a different statement. In the geometric problem even the degree \([K(x):K]\) need not be bounded in the hypothesis. Ji and Xie \cite[{Theorem 1.14}]{JX} give the conclusion for maps whose moduli vary in a fixed algebraic curve, with a bound depending on that curve. Their paper also discusses the unicritical and flexible Latt\`es precedents. Here even the degree of the image curve in moduli is unrestricted. In particular, a curve carrying a point of exact period \(n\) in a non-isotrivial family has gonality at least \((\log n)/C_d\).
+
+The argument uses the derivative of each orbit section in the base direction. At a place of bad reduction, neighboring sections still agree to the same order after logarithmic differentiation in a local parameter. The determinant using both positions and velocities gains an order proportional to the number of sections at each level of each cluster of size at least two. We measure how many such levels must occur by looking toward the zeros and poles of a high iterate. The sum of the local Lyapunov exponents supplies the lower bound. Differentiating on a curve costs its genus, so the choice of field on which to differentiate is important. We retain a gonality pencil but discard everything else except the normalized map. This makes the genus cost at most linear in \(D\) times the coefficient height.
+
+All constants below depend at most on \(d\) and the fixed embedding, unless other dependence is indicated. We use \(C\) for upper constants which may increase from line to line.
+
+\section{Heights with three prescribed points}
+
+For a field \(E\) of functions on a complex curve write \(h=h_E\) for projective height with degrees on that curve and \(H=h(f)\) for the projective height of the \(2d+2\) coefficients of a homogeneous lift. Use the conventions
+\[
+ \widehat h_f(z)=\lim_{r\to\infty}d^{-r}h(f^r(z)),\qquad
+ h_{\mathrm{crit}}(f)=\sum_{c\in\operatorname{Crit}(f)}\widehat h_f(c)
+\]
+with multiplicities. Under conjugation the marked heights are unchanged if we move the marks. This follows by passing to the limit since a fixed projective transformation changes height by a bounded amount. The same conventions apply over \(\overline{\mathbb Q}\) with absolute logarithmic heights.
+
+We record the elementary estimates
+\[
+ |h(f(z))-d h(z)|\le C H,\qquad
+ |d^{-r} h(f^r(z))-\widehat h_f(z)|\le C d^{-r} H,\qquad
+ h_{\mathrm{crit}}(f)\le C H.
+\tag{1}
+\]
+Over \(\overline{\mathbb Q}\) replace \(H\) on the right by \(H+1\). Indeed evaluate the lift at each place for the upper bound. For the lower bound write the resultant times each pure power of degree \(2d-1\) as a combination of the two forms with multipliers of degree \(d-1\), using the adjugate of the Sylvester matrix. The coefficients of the multipliers have degree \(2d-1\) in the coefficients of the lift. Sum the inequalities using the product formula, allowing constants for the archimedean triangle inequality. Telescoping gives the second estimate. Each critical point is a root of the binary Jacobian of the lift, whose height is at most \(2H\) up to the same archimedean convention. Each root has height bounded by the height of the form plus a degree-dependent archimedean constant, by the local root bound in an affine chart after division by the leading coefficient. This proves (1).
+
+\begin{stmt}{Lemma 2.1}
+For a rational map \(f\) of degree \(d\) over the function field of a curve over \(\mathbb C\) or \(\overline{\mathbb Q}\) (with heights measured by degrees), outside the flexible Latt\`es locus one has
+\[
+ \begin{aligned}
+ C^{-1} h_{\mathrm{mod}}(f)&\le h_{\mathrm{crit}}(f)\le C h_{\mathrm{mod}}(f),\\
+ H&\le C\big(h_{\mathrm{crit}}(f)+
+       \widehat h_f(0)+\widehat h_f(1)+\widehat h_f(\infty)\big).
+ \end{aligned}
+\tag{2}
+\]
+\end{stmt}
+
+\begin{proof}
+We specify the transfer from the arithmetic height comparison, since an additive term depending on the curve would be unsuitable here.
+
+First work over \(\overline{\mathbb Q}\). We use \cite[{Theorem 1}]{I} up to additive constants (see also \cite[{Theorem C}]{GOV} for a quantitative version). Here flexibility is in the sense of \cite[{Lemma 5.5}]{M}; for fixed degree \(d\) there are only finitely many other (rigid) Latt\`es conjugacy classes by \cite[{Theorems 3.1, 5.1 and Lemma 5.4}]{M}, so enlarging the additive constant absorbs them. By \cite[{Lemma 8.3}]{GOV} we may choose a conjugate \(g=A f A^{-1}\) with \(h(g)\le h_{\min}([f])+1\le (2d-2)h_{\mathrm{mod}}(f)+A+1\le C(h_{\mathrm{mod}}(f)+1)\). By (1), for \(a=0,1,\infty\),
+\[
+ h(Aa)\le \widehat h_f(a)+C(h(g)+1).
+\]
+In fact
+\[
+ h(A)\le h(A(0))+h(A(1))+h(A(\infty))+O(1).
+\]
+The matrix is determined up to scale by the three independent linear conditions on its four entries. Their maximal minors are trilinear in the three image vectors, proving the claim. Independence follows by taking the three target points back to \(0,1,\infty\), for which only scalar matrices satisfy the conditions. Substitution of the matrix and its adjugate in \(A^{-1}gA\) gives the second inequality up to an additive constant.
+
+Now take a curve over \(\overline{\mathbb Q}\) and pass to a finite cover so the critical points are sections. Work off a finite set so the degree and critical divisor specialize correctly and the map remains outside the flexible locus. For each fixed \(r\), replace each canonical height in the arithmetic inequalities by the \(r\)-th approximation of (1), with total error at most \(C d^{-r}(h(f_t)+1)\) at a specialization point \(t\). Each height now comes from a morphism of the projective parameter curve to projective space. Dividing by a height of degree one on the curve and letting it tend to infinity gives the corresponding degrees. Indeed the two signs of the degree-zero difference each give an ample rational divisor after addition of any positive rational multiple of a divisor of degree one. Their heights are bounded below. Points of arbitrarily large height exist by a finite projection to the line. This is the finite-iterate argument behind \cite[{Theorem 4.1}]{CS}. The additive constants disappear, leaving error bounded by \(C d^{-r}H\) in degrees.
+
+For a complex curve split the critical divisor first as before. For each fixed \(r\) the same inequality of degrees holds by spreading out. In detail, the smooth projective curve, its finite list of morphisms including the moduli map, and the identities giving the marked iterates are defined over a finitely generated \(\overline{\mathbb Q}\)-algebra after localization. Shrink its spectrum so the curve is smooth with geometrically integral fibers and the degrees of the pulled-back hyperplane bundles are constant, by flatness and the Hilbert polynomial. The open part of the curve on which the identities hold, the lift has nonzero resultant, the critical divisor has the specified factorization and the class avoids the flexible locus meets each fiber after further shrinking. Here the flexible locus is constructible over \(\overline{\mathbb Q}\), as also seen from the Legendre description in \S{}10. Specialize at a closed point. All degrees in the finite list are preserved. This proves the asserted estimate with the same constant, independently of \(r\). Let \(r\) tend to infinity, using (1) on the complex curve, and divide by the cover degree.
+\end{proof}
+
+\section{A field of controlled genus}
+
+We will prove the following assertion for a constant \(A\) depending only on \(d\) and the chosen embedding. Put \(N=\lceil e^{A D}\rceil\). For non-isotrivial \(f\) outside the flexible locus it is impossible to have
+\[
+ \begin{gathered}
+ \operatorname{gon}(K(x))\le D,\qquad
+ x,f(x),\ldots,f^{N-1}(x)\ \text{distinct},\\
+ \widehat h_f(f^i(x))\le h_{\mathrm{mod}}(f)/N\qquad (0\le i<N).
+ \end{gathered}
+\tag{3}
+\]
+We may and do take \(A\) large enough that \(N\ge 4\).
+
+Suppose (3) holds. Set \(L=K(x)\), and choose a nonconstant \(t\in L\) with \([L:\mathbb C(t)]\le D\). Make the projective change of coordinates over \(L\) taking the first three points to \(0,1,\infty\) in that order. Use \(f\) for the resulting map and \(z_i\) for the transformed points. Define
+\[
+ E=\mathbb C(t,\text{coefficient ratios of } f)\subset L.
+\]
+Every \(z_i\) belongs to \(\mathbb P^1(E)\) because \(z_0=0\). Both sides of the height inequality in (3) scale in exactly the same way. Passing from \(K\)-normalized heights to degrees on \(L\) multiplies both by \([L:K]\). Now pass to degrees on \(E\) by dividing both by \([L:E]\). This uses equivariance of canonical heights and invariance of the moduli point under the change of coordinates over \(L\). We use degrees on \(E\) henceforth. By (1), (2) and (3), there are constants \(c>0\) and \(C\) with
+\[
+ H\ge1,\quad cH\le h_{\mathrm{crit}}(f)\le C H,\quad
+ h_{\mathrm{mod}}(f)\le C H,\quad
+ h(z_i)\le C H,\quad \widehat h_f(z_i)\le C H/N.
+\tag{4}
+\]
+In fact the three marked terms in (2) sum to at most \(3 h_{\mathrm{mod}}(f)/N\). Thus \(H\le C h_{\mathrm{mod}}(f)\) and \(H\) is a positive integer. The auxiliary conjugacy and splitting fields in the proof of (2) have disappeared. All heights in (4) are on \(E\) and no cover of its curve is required for the following genus estimate.
+
+Let \(g\) be the genus of the smooth projective curve of \(E\). Divide the coefficients by a single nonzero one. A constant linear combination \(u\) of these ratios can be taken primitive for \(E/\mathbb C(t)\) since there are only finitely many pairs of distinct embeddings to separate. We can take \(u\) nonconstant since \(H>0\). Its poles are bounded by the pullback of the hyperplane of the chosen denominator, so \(h(u)\le H\). The map \((t,u)\) is birational onto its image in \(\mathbb P^1\times\mathbb P^1\). The arithmetic genus of this image bounds the geometric genus, hence
+\[
+ g\le ([E:\mathbb C(t)]-1)(h(u)-1)\le D H.
+\tag{5}
+\]
+In particular even a large amount of ramification in \(L/E\) has no effect on the derivative estimates below.
+
+\section{Truncation on the local tree}
+
+Write \(|a|_v=\exp(-\operatorname{ord}_v a)\) at each closed point \(v\) of the curve of \(E\). At \(v\) take a homogeneous lift \(F_v\) with maximum coefficient norm one. Put
+\[
+ R_v=-\log|\operatorname{Res}(F_v)|_v,\qquad S=\{v:R_v>0\}.
+\]
+These numbers are nonnegative integers. The resultant is homogeneous of degree \(2d\) in the full list of coefficients, so the product formula gives
+\[
+ |S|\le\sum_v R_v=2dH.
+\tag{6}
+\]
+
+Here are the local potential facts we use, with the normalization of \cite[{\S{}\S{}2.1--2.4}]{GOV}. Work over the completed algebraic closure of the local field. The Berkovich projective line is a tree rooted at the Gauss point \(o\). Write \(\lambda_v(a,b)\) for the common length from the root of the two paths to \(a,b\), with natural logarithmic distance. Thus on classical points represented by vectors \(p,q\),
+\[
+ \lambda_v(a,b)=-\log[a,b]_v,\qquad
+ [a,b]_v=\frac{|p\wedge q|_v}{\|p\|_v\|q\|_v}
+\]
+with the maximum norm. On the tree this is minus the logarithm of the generalized Hsia kernel. In the disk description, in a direction made finite by an integral change of coordinates, the common path stops at the smallest disk containing both representatives (taking limits along nested disks for type IV points), at depth minus the logarithm of its radius. Different directions at \(o\) have common length zero.
+
+Let \(\mu_v\) be the invariant equilibrium probability of \(f\). It has normalized continuous potential \(g_v\) with
+\[
+ \int \big(\lambda_v(a,b)+g_v(a)+g_v(b)\big)\,d\mu_v(b)=0
+                  \quad\text{for every }a.
+\tag{7}
+\]
+In terms of \(T_v(z)=\log\|F_v(p)\|_v-d\log\|p\|_v\), equations (2.1) and (2.5) of \cite{GOV} give
+\[
+ g_v(z)=\sum_{j\ge0}d^{-j-1} T_v(f^j(z))+\frac{R_v}{2d(d-1)} .
+\]
+We have \(-R_v\le T_v\le0\) by the resultant identities \cite[{Lemma 2.2}]{GOV} (where the non-archimedean constant \(A_1=0\)), hence \(|g_v|\le C R_v\). If \(R_v=0\), then \(g_v=0\) and \(\mu_v=\delta_o\). For distinct \(a,b\in\mathbb P^1(E)\) the sum over places of the kernel in (7) is \(\widehat h_f(a)+\widehat h_f(b)\). Indeed \(\sum_v\lambda_v(a,b)=h(a)+h(b)\) by the product formula on the wedge. Using a global lift instead in the escape-rate series absorbs the local constant terms up to multiples of \(\log|\operatorname{Res}(F)|_v\) for that lift \(F\), whose sum is zero. Telescoping then gives \(\sum_v g_v(a)=\widehat h_f(a)-h(a)\).
+
+Let \(q\) be an integer at least \(\lceil\log_d N\rceil+2\). At a bad place replace each \(z_i\) by the point \(z_{i,v}^*\) at depth \(qR_v\) on its path. At a good place use \(o\). Then
+\[
+ |g_v(z_{i,v}^*)-g_v(z_i)|\le C R_v/N .
+\tag{8}
+\]
+In fact two classical points with common depth greater than \(R_v\) have unit representatives differing by their chordal distance in norm. The two image vectors differ by at most this amount, and each has norm at least \(e^{-R_v}\). Hence \(T_v\) has the same value on both, and the common depth of their images is at least their original common depth minus \(R_v\). Indeed if the difference of the two image vectors has norm \(s\) and their common norm is \(b\), the wedge has norm at most \(sb\), so their chordal distance is at most \(s/b\). This proves constancy of the first \(q-1\ge\lceil\log_d N\rceil+1\) summands on the disk in question, including its Berkovich boundary point by continuity. The remaining geometric tail is at most \(\sum_{j\ge\lceil\log_d N\rceil} d^{-j-1} R_v\le R_v/((d-1)N)\).
+
+\section{Simultaneous control of discrepancy and good places}
+
+Let \(\nu_v=N^{-1}\sum_i\delta_{z_{i,v}^*}\). Define
+\[
+ E_v=\iint \lambda_v(a,b)\,d(\nu_v-\mu_v)(b)\,d(\nu_v-\mu_v)(a).
+\]
+All terms are finite by (7) and truncation. By (7) this equals the integral of \(\lambda_v(a,b)+g_v(a)+g_v(b)\) against \(\nu_v\) in both variables.
+
+For clarity we give the finite-tree argument for the estimates we need. Take any finite subtree \(\mathcal T\) of finite length containing \(o\) and all the truncation points. Project paths onto it by stopping at the last point in the tree. The projected common length only decreases, and is unchanged if either argument lies in \(\mathcal T\). Thus the projected energy is at most \(E_v\), since the only decrease comes in the positive \(\mu_v,\mu_v\) term. For an interior point \(u\) of an edge let \(m(u)\) be the signed mass of all paths passing through \(u\) for \(\nu_v-\mu_v\). The length of overlap is the integral of the product of the two path indicators. Integration over the finitely many edges gives
+\[
+ 0\le \int_{\mathcal T} m(u)^2\,du\le E_v .
+\]
+The path indicators can equivalently be read on the projected tree, where they are ordinary Borel functions on intervals. In particular, for a continuous piecewise affine function \(\psi\) on \(\mathcal T\) extended by projection, integrating its slope along each path and using Cauchy--Schwarz gives
+\[
+ \left|\int\psi\,d(\nu_v-\mu_v)\right|^2
+               \le E_v\int_{\mathcal T}|\psi'|^2\,du .
+\tag{9}
+\]
+
+For \(i\ne j\) write \(G_{ij}=\sum_{v\notin S}\lambda_v(z_i,z_j)\). We claim
+\[
+ \sum_v E_v+\frac1{N^2}\sum_{i\ne j}G_{ij}\le C\frac{q}{N}H.
+\tag{10}
+\]
+Off the diagonal, truncation can only decrease the common length. At good places it removes that length completely. The change in the potentials is bounded by (8). On the diagonal, the truncated kernel including potentials is at most \((q+C)R_v\). Thus the left side is at most
+\[
+ \frac1{N^2}\sum_{i\ne j}
+  \big(\widehat h_f(z_i)+\widehat h_f(z_j)\big)
+ +\frac{q+C}{N}\sum_v R_v
+\]
+after enlarging \(C\). This proves (10) by (4) and (6). In particular this estimate needs neither a local rate of equidistribution independent of \(f\) nor a lower bound on how far any two given points are apart.
+
+\section{Depth forced by expansion}
+
+For an integer \(k\ge1\) set \(F=f^k\) and let \(Z\) be the set of zeros and poles of \(F\) on \(\mathbb P^1\), of size at most \(2d^k\). At \(v\in S\) define
+\[
+ W_v(z)=\min\{2kR_v,\ \max_{b\in Z}\lambda_v(z,b)\},\qquad
+ W(z)=\sum_{v\in S} W_v(z).
+\]
+All geometric zeros and poles are used at each place. In addition to the requirement of \S{}4 take \(q\ge2k\).
+
+\begin{stmt}{Lemma 6.1}
+With the preceding notation,
+\[
+ 0\le W(z)\le 4dkH,\qquad
+ \frac1N\sum_i W(z_i)\ge k h_{\mathrm{crit}}(f)
+                  - C H\sqrt{\frac{k d^k q}{N}} .
+\tag{11}
+\]
+\end{stmt}
+
+\begin{proof}
+Denote the local chordal derivative by \(F^\#\). We first show
+\[
+ \log F^\#(z)\le W_v(z)
+\]
+at a bad place, also with the positive part on the left. The chain rule and the resultant bound give \(\log F^\#\le2kR_v\), since \(f^\#\le e^{2R_v}\) by \cite[{Lemma 2.5}]{GOV} or directly by the Jacobian formula. Here \(|d|_v=1\) since the residue characteristic is zero, so the term \(-\log|d|_v\) in that lemma vanishes. For a classical point change only the source coordinate by a constant projective isometry so that the point has finite integral coordinate \(|w|_v\le1\) (carrying the zeros and poles of \(F\) to those of \(J\)). If it is a zero or pole, the cap suffices. Otherwise, writing the transformed map as \(J\), one has
+\[
+ F^\#(z)=\frac{|J'(w)|_v}{\max(1,|J(w)|_v)^2}
+          \le |J'(w)/J(w)|_v .
+\]
+The logarithmic derivative is a sum of signed multiplicities divided by \(w-b'\) for finite transformed zeros and poles \(b'\). Each summand has norm at most the reciprocal of the chordal distance to \(b'\). Thus the ultrametric inequality introduces no factor for the number of terms. This proves the claim on classical points. The chordal derivative extends continuously by \cite[{(2.6) and \S{}2.4}]{GOV}, and each capped function toward a classical point is continuous by separate continuity of the kernel. Density of classical points gives the inequality at all points of the tree, including types II, III and IV. The chain rule there follows from the continuous product identity by the same density.
+
+Write \(L_v=\int\log f^\#\,d\mu_v\). Invariance and the chain rule give \(\int W_v\,d\mu_v\ge k L_v\). The logarithm is integrable by the critical point factorization and (7), as in \cite[{\S{}2.4}]{GOV}. At good places \(L_v=0\) since the reduced map is separable. Indeed (2.6) of \cite{GOV} at the Gauss point gives derivative one, since the lift and its Jacobian both have unit coefficient norm there. Applying \cite[{Lemma 4.1}]{GOV} with \(k'=k=E\) and base weights \(N_v=1\) (computing the critical heights on a finite splitting cover and dividing by its degree) gives \(\sum_v L_v=h_{\mathrm{crit}}(f)\) with our degree normalization. The critical height is the sum with multiplicities, with no division by \(2d-2\).
+
+The function \(W_v\) measures depth in the union of at most \(2d^k\) paths stopped at \(2kR_v\). Its slope has absolute value one there and zero elsewhere. Adjoin the truncation points and their paths to obtain a tree as in (9). Its integral of squared slope is at most \(4k d^k R_v\). Truncation leaves \(W_v(z_i)\) unchanged. Sum (9) in square-root form and apply Cauchy--Schwarz with (6) and (10). This gives the lower bound, and (6) gives the upper bound.
+\end{proof}
+
+Here and below we choose \(k=\lceil B D\rceil\) with \(B\) a large constant fixed before \(A\), and \(q=2k+\lceil\log_d N\rceil+2\). For sufficiently large \(A\) the error in (11) is at most \(ckH/2\) with \(c\) from (4), uniformly in \(D\ge1\). It follows from both bounds of (11) that for some \(\eta>0\) depending only on \(d\) and the embedding,
+\[
+ \#\{i:W(z_i)\ge \eta kH\}\ \ge\ \eta N.
+\tag{12}
+\]
+For example, decrease \(c\) to at most one and take \(\eta=c/(16d)\): if \(m=\#\{i:W(z_i)\ge\eta kH\}\), then \((c/2)kHN\le 4dkH\cdot m+\eta kH\cdot N\), whence \(m\ge N(c/2-\eta)/(4d)\ge\eta N\).
+
+\section{The determinant of positions and velocities}
+
+Use \(\partial=d/dt\) on \(E\), extended from \(\mathbb C(t)\) by separability. After one further constant projective change we may assume all the \(z_i\) are finite (not identically \(\infty\)). For this step and the rest of the proof, the orbit labels, map and the zeros and poles used to define the tests are transported by that change. In particular the transported test centers need not be the zeros and poles in the new coordinates. All common lengths, the coefficient height and the numbers \(R_v\) are unchanged. The derivative in the next display is that of the new affine coordinate.
+
+For \(M\ge2\) put \(l=2M\). Use the row
+\[
+ \mathcal R(z)=\big(1,z,\ldots,z^M,\ \partial z,z\partial z,\ldots,
+                                  z^{M-2}\partial z\big).
+\]
+Fix \(l\) selected indices \(I\). At a place \(v\) put the points in a finite integral chart by a constant M\"obius transformation, writing their coordinates as \(w_i\). This is possible since their reductions form a finite set and the residue field is \(\mathbb C\). Take a local uniformizer \(\pi\). Let \(\Delta_v\) be the local determinant of the rows in this chart using velocities
+\[
+ y_i=\pi^{\epsilon_v}dw_i/d\pi,\qquad
+ \epsilon_v=\begin{cases}1& v\in S,\\0&v\notin S.\end{cases}
+\]
+The entries are integral. The local derivative is taken in \(\mathbb C((\pi))\).
+
+\begin{stmt}{Lemma 7.1}
+If the original rows are independent over \(E\), the local determinants are nonzero and
+\[
+ \sum_v \operatorname{ord}_v\Delta_v=
+         M\sum_{i\in I}h(z_i)+(M-1)(2g-2+|S|).
+\tag{13}
+\]
+\end{stmt}
+
+\begin{proof}
+For \(w=(az+b)/(cz+e)\), multiply the transformed row using \(\partial\) by \((cz+e)^M\). Its position block is obtained from the old one by an invertible constant change of basis on homogeneous binary forms of degree \(M\). The velocity block undergoes the change for degree \(M-2\) times \(ae-bc\), since \(\partial w=(ae-bc)\partial z/(cz+e)^2\). The denominator has order \(\min(0,\operatorname{ord}_v z)\) because this chart is integral and the transformation preserves the maximum norm on pairs. Replacing \(\partial w\) by the indicated local velocity further multiplies each of the \(M-1\) velocity columns by \(\pi^{\epsilon_v}dt/d\pi\). In particular, before the factors of \(\pi\) at bad places, the determinant with differentials in the last \(M-1\) columns is a regular section on the curve \(C_E\) of
+\[
+ \left(\bigotimes_{i\in I} z_i^*\mathcal O(M)\right)
+        \otimes\omega_{C_E}^{\otimes(M-1)} .
+\]
+The chart calculation describes its local trivializations up to nonzero constants. The factors of \(\pi\) pay for a possible loss of one order under differentiation, at a cost of \(M-1\) per bad place. Applying the product formula to the original determinant and using the degree of the divisor of \(dt\) proves (13).
+\end{proof}
+
+At a bad place group the indices in \(I\) at each integer level \(a\ge1\) by congruence of the \(w_i\) modulo \(\pi^a\). This means common depth at least \(a\). Write \(n_U\) for the size of a group \(U\) and let
+\[
+ B_v(I)=\sum_{a\ge1}\ \sum_{U\text{ at level }a,\ n_U\ge2}n_U .
+\]
+
+\begin{stmt}{Lemma 7.2}
+At \(v\in S\) one has
+\[
+ \operatorname{ord}_v\Delta_v\ge
+ \frac12 \sum_{\substack{i<j\\i,j\in I}}\lambda_v(z_i,z_j)
+          +\frac16 B_v(I).
+\tag{14}
+\]
+\end{stmt}
+
+\begin{proof}
+If \(w_i-w_j\) has order at least \(a\) then so does \(y_i-y_j\), by the logarithmic derivative operator \(\pi\,d/d\pi\). Initially \(y_i=\pi w_i'\) has residue zero. After removing the common terms of degrees below \(a\) and dividing by \(\pi^a\), the new coordinates satisfy \(Y_i=aW_i+\pi W_i'\), since \(\pi\,d/d\pi\) preserves each monomial degree. Thus equal residues in \(W\) imply equal residues in \(Y\) at every level.
+
+In fact the estimate by clusters below applies to the evaluation determinant of any integral polynomials in \(w,y\) of degree at most one in \(y\). Expand by groups of rows at the first level. In a group of size \(n\) use their common residue pair \((b,c)\), writing
+\[
+ (w,y)=(b+\pi W,c+\pi Y).
+\]
+Expand each assigned polynomial in monomials \(W^iY^j\), \(i\ge0\), \(j=0,1\). The coefficient of such a monomial is divisible by \(\pi^{i+j}\). By multilinearity, a surviving determinant requires \(n\) distinct monomials. The sum of the \(n\) least weights in \(0,1,1,2,2,\ldots\) is \(\lfloor n^2/4\rfloor\). After removing these powers, each monomial determinant can be treated recursively on the scaled points. Their congruences in \(W\) give exactly the subsequent levels, and the same congruences still hold in \(Y\). This proves by induction down to singleton groups the lower bound by the sum of \(\lfloor n_U^2/4\rfloor\) over all levels and groups. Only finitely many levels have nonsingleton groups since the positions are distinct.
+
+At a group of size \(n\) the half sum of pair depths charges \(n(n-1)/4\). The excess over this is \(n/4\) for even \(n\) and \((n-1)/4\) for odd \(n\), at least \(n/6\) for \(n\ge2\). This proves (14).
+\end{proof}
+
+\section{Selecting the rows}
+
+\begin{stmt}{Proposition 8.1}
+For the choices below, a single nonzero linear functional over \(E\) vanishes on the rows of at least \(\eta N/2\) of the \(N\) orbit points.
+\end{stmt}
+
+\begin{proof}
+For any independent set \(I\) of \(l\) rows, sum (14) and use integrality at the other places. The sum over all places of the half pair contribution is \((l-1)\sum_{i\in I}h(z_i)/2\). Subtract it from (13) to obtain
+\[
+ \frac16\sum_{v\in S} B_v(I)
+ \le \frac12\sum_{i\in I} h(z_i)+(M-1)(2g-2+|S|)
+      +\frac12\sum_{\substack{i<j\\i,j\in I}}G_{ij}.
+\tag{15}
+\]
+The difference of the two coefficients of \(\sum h(z_i)\) is just \(1/2\), regardless of \(M\).
+
+Call a pair compatible if \(G_{ij}\le H/l\). We impose this only on the selected indices. Thus their good-place pair sum is at most \((l-1)H/2\), even if collisions are concentrated on a few pairs of the original segment. By (4)--(6), (15) implies for any independent \(I\) consisting of mutually compatible indices
+\[
+ \sum_{v\in S}B_v(I)\le C_0 l D H
+\tag{16}
+\]
+for a constant \(C_0\) independent of \(k,M,N\).
+
+On the other hand, for any selection of \(l\) indices satisfying the threshold in (12),
+\[
+ \sum_{v\in S} B_v(I)
+   \ge l\eta kH-l|S|-4k d^k\sum_{v\in S} R_v .
+\tag{17}
+\]
+Indeed, count for each index the integer levels from one through \(\lfloor W_v(z_i)\rfloor\), losing less than one per place and index. At any given level all counted paths go toward at most \(2d^k\) centers. Two counted paths toward the same center have at least that common depth, so singleton counted indices at one level must correspond to distinct centers; thus at most \(2d^k\) indices can be lost to singleton groups at each of at most \(2kR_v\) levels. This reasoning applies even when the centers have fractional depths of separation.
+
+Choose \(k=\lceil BD\rceil\) with \(\eta B/2>C_0+2d\). Then take \(M=\lceil C_1 d^k\rceil\) with \(C_1\ge 8d/\eta\). By (6) the final loss in (17) is at most \(\eta k l H/2\). Thus (17) exceeds \(C_0 l D H\) and (16) is impossible for such indices. In particular no \(l\) mutually compatible rows above the threshold are independent.
+
+By (10) the number of ordered incompatible pairs is at most \(C q l N\). Discard from the indices in (12) all those having more than \(\eta N/(4l)\) incompatible neighbors in the whole segment. This removes at most \(4C q l^2/\eta\) indices. Take \(A\) so large that this is at most \(\eta N/4\), that \(l\le\eta N/4\), and that (12) holds. These choices are uniform for \(D\ge1\) since \(l\le C e^{C D}\) with \(C\) fixed before \(A\), while \(q\le C(A+1)D\).
+
+Select a maximal linearly independent collection of mutually compatible remaining rows. It has fewer than \(l\) elements. The indices discarded for incompatibility with any selected row now number at most \(\eta N/4\). All other remaining rows belong to the span by maximality. This proper subspace thus contains at least \(\eta N/2\) rows and is annihilated by a nonzero linear functional.
+\end{proof}
+
+\section{A moving vector field}
+
+By Proposition 8.1 there are polynomials \(P,Q\in E[Z]\), of degrees at most \(M,M-2\) respectively, not both zero, with
+\[
+ P(z_i)+Q(z_i)\partial z_i=0
+\]
+on at least \(\eta N/2\) indices. Since the \(z_i\) are distinct and \(M<\eta N/2\), \(Q\) is nonzero. Omitting its roots leaves at least \(\eta N/4\) indices on which \(\partial z_i=U(z_i)\) for \(U=-P/Q\). We allow poles of this vector field everywhere, including at infinity, until we have proved (18).
+
+Among consecutive indices in this last ordered set, the sum of the gaps is less than \(N\). At most \(N/J\) gaps exceed \(J=\lceil16/\eta\rceil\). Increasing \(A\) if needed, there is a \(1\le j\le J\) occurring at least \(\eta N/(8J)\) times. Put \(F=f^j\) in the current coordinates. The chain rule at the first point of each such pair gives
+\[
+ U(F(z_i))=(\partial F)(z_i)+F'(z_i)U(z_i),
+\]
+where \(\partial F\) differentiates just the coefficients and the prime denotes differentiation with respect to \(Z\). All values are finite there. Clearing denominators in the corresponding rational identity gives a polynomial of degree at most \((2M+2)d^j+2M\). Indeed, for \(F=A_1/A_2\) both derivatives use denominator \(A_2^2\) and have numerator of degree at most \(2d^j\). The numerator and denominator of \(U\circ F\) have degree at most \(Md^j\). Since \(J\) is fixed, enlarging \(A\) makes the number of distinct arguments greater than this bound for all \(D\). We have proved
+\[
+ U\circ F=\partial F+F' U.
+\tag{18}
+\]
+
+\begin{stmt}{Lemma 9.1}
+If a rational map \(F\) of degree greater than one satisfies (18) for a rational function \(U\), then \(F\) is isotrivial. If \(F=f^j\) then so is \(f\).
+\end{stmt}
+
+\begin{proof}
+Regard \(U\) as the coefficient of a rational vector field on the projective line. In the reciprocal chart its coefficient is \(-Z^{-2}U(Z)\). Identity (18) is invariant under constant changes of coordinates on source and target, with the corresponding expressions for that same vector field.
+
+At a pole \(b\) of order \(r\) of the vector field, let \(a\) run over the preimages under \(F\) and write \(e\) for the local degree at \(a\). Work over the algebraic closure of \(E\) in charts making \(a,b\) finite. The coefficient derivative of the map is regular at \(a\), since a denominator nonzero there stays a valid denominator after squaring. The left side has a pole of order \(er\) there. Since \(F'\) has order \(e-1\), the vector field at \(a\) must have a pole of order \(er+e-1\). Summing over the preimages of all poles forces the total pole degree to be at least \(\deg(F)\) times itself. Thus there are no poles and \(U\) has degree at most two as a polynomial.
+
+On a small complex disk where \(t\) is a parameter and the data are holomorphic, solve
+\[
+ \partial A_t(z)=U_t(A_t(z)),\qquad A_{t_0}(z)=z
+\]
+by a holomorphic family of M\"obius transformations. Indeed \(U_t(z)=a+bz+cz^2\) is induced by the linear system with matrix having rows \((b/2,a)\) and \((-c,-b/2)\). Equation (18) then says that \(A_t^{-1} F_t A_t\) is constant, by differentiating the composition. Denote this constant map by \(F_0\).
+
+The conjugates \(A_t^{-1} f_t A_t\) commute with \(F_0\), hence send every point fixed by \(F_0^s\) into that same finite set for each \(s\). Their values at each such point are constant on the disk. There are infinitely many distinct periodic points. To see this, if there were only finitely many, take a common multiple of their periods and of those periods multiplied by the orders of all root-of-unity multipliers. For that iterate each fixed-point multiplier is either one or not a root of unity. In the former case the first nonzero nonlinear term of the local series has its coefficient multiplied by the iteration number under further iteration. In the latter case the fixed point stays simple. This would bound the total fixed-point multiplicity of all powers of that iterate, contrary to growth of their degrees. Thus the conjugates agree on more than twice their degree many points and are constant. Constancy of the moduli map on the disk gives constancy on the base curve and hence isotriviality. Alternatively, isotriviality of \(F\) already contradicts (4) in our application because \(h_{\mathrm{crit}}(f^j)=j h_{\mathrm{crit}}(f)\). Indeed the ramification divisor of \(f^j\) is the sum of the pullbacks of that of \(f\) by \(f^i\) for \(0\le i<j\). In each pullback the \(d^i\) preimages counted with multiplicity have canonical height divided by \(d^i\), and \(\widehat h_{f^j}=\widehat h_f\).
+\end{proof}
+
+This contradiction proves the assertion of \S{}3.
+
+\section{Flexible Latt\`es maps}
+
+For a flexible Latt\`es map it suffices to treat the finite orbit assertion. We give the argument to track the field in the gonality constraint.
+
+By \cite[{Theorem 5.1 and Lemma 5.5}]{M} the flexible maps are the quotients by the sign involution of
+\[
+ P\longmapsto [a]P+Q,\qquad a\in\mathbb Z,\quad a^2=d,\quad [2]Q=0
+\]
+on elliptic curves. The fourth invariant in \cite[{Theorem 5.1, p. 15 of the author version}]{M} gives \([2]Q=0\) since the rotation is \(-1\). This description is algebraic. More explicitly, take the Legendre family \(Y^2=X(X-1)(X-\lambda)\) with \(\lambda\ne 0,1\), the four possible sections \(Q\), and the \(X\) coordinate for the quotient. The four resulting families for each \(a\), with arbitrary conjugation by \(\mathrm{PGL}_2\), have constructible image over \(\overline{\mathbb Q}\) and describe the flexible maps over \(\mathbb C\). Thus the same description applies to the geometric generic map of a family in this locus, by base change of the image condition. A non-isotrivial such map requires nonconstant \(\lambda\).
+
+There is a constant \(b_d\) such that over \(L=K(x)\) the data \(\lambda,Q\) and the conjugating transformation can be obtained over an extension of degree at most \(b_d\). Indeed, for a finite type parametrization the image admits a finite stratification on each stratum of which the parameter space admits a multisection finite and surjective over that stratum. Take a closed point of the generic fiber over an irreducible piece of the image, spread its finite residue extension and the point over an open subset, and apply Noetherian induction on the complement. After shrinking one can take the multisection finite flat by generic freeness. The maximal degree gives the assertion over any field containing \(\mathbb C\). A further extension of degree at most two lifts the conjugated point to a point \(P\) on the elliptic curve. The resulting field \(L'\) has gonality at most \(2b_d D\) by composing maps.
+
+If \(x\) is preperiodic, two iterates of \(P\) agree up to sign. Writing the affine map as \(\ell\), the relation \(\ell^n(P)=\pm\ell^m(P)\) for \(n>m\ge0\) gives \([2(a^n\mp a^m)]P=0\) since \([2]Q=0\). The coefficient is nonzero as \(|a|\ge2\). Thus \(P\) has finite order \(r\). When \(r\ge4\) the curve of \(L'\) maps nontrivially to \(X_1(r)\) by the elliptic curve with this marked point, since the \(j\)-invariant is nonconstant. Gonality cannot increase in passing to the target. Indeed, for a finite morphism \(Y\to X\) and a function \(u\) of degree \(b\) on \(Y\), the norm of \(u-c\) for a suitable constant \(c\) is nonconstant on \(X\) and has pole degree at most \(b\). Take \(c\) so that the zeros avoid the fibers over the images of the poles, and use pushforward of principal divisors. Abramovich's linear bound \cite[{Theorem 0.1}]{A} therefore gives \(r^2\le C D\), since the index in \(\mathrm{PSL}_2(\mathbb Z)\) for \(\Gamma_1(r)\) is
+\[
+ \tfrac12 r^2\prod_{p\mid r}(1-p^{-2})\gg r^2
+\]
+by counting primitive pairs modulo \(r\) up to sign. The same bound after changing \(C\) covers \(r<4\). Every iterate belongs to the group generated by \(P,Q\), of order at most \(2r\). In particular \(\#\mathcal O_f(x)\le C\sqrt D\) in the flexible case.
+
+\section{Conclusion}
+
+Outside the flexible locus a preperiodic point of orbit size at least \(N\) as in \S{}3 would satisfy (3) because its canonical height and the heights of all its iterates are zero. Together with \S{}10 this proves the orbit bound in Theorem A. If the orbit size is at most \(T\), then \(f^i(x)=f^j(x)\) for some \(0\le i<j\le T\). This equation has at most \(d^i+d^j\) solutions, since the maps have different degrees. All these equations are over the original field \(K\), even though the curves used to bound orbit sizes could depend on the point. Consequently
+\[
+ \#\mathcal P_D(f)\le \sum_{0\le i<j\le T}(d^i+d^j)\le 2T^2 d^T .
+\]
+
+For a wandering point outside the flexible locus with the given gonality bound the first \(N\) iterates are distinct. By the impossibility of (3) we have
+\[
+ \widehat h_f(x)>\frac{h_{\mathrm{mod}}(f)}{N d^{N-1}} .
+\]
+A single \(C_d\) sufficiently large ensures \(\exp(C_d D)\ge N-1+\log_d N\) for every \(D\ge1\) and also the orbit bound above. This proves Theorem B. \(\square\)
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+
+\begin{thebibliography}{GOV}
+
+\bibitem[A]{A} D. Abramovich, A linear lower bound on the gonality of modular curves, \emph{Int. Math. Res. Not.} 1996 (1996), 1005--1011. Author version arXiv:alg-geom/9609012.
+
+\bibitem[CS]{CS} G. S. Call and J. H. Silverman, Canonical heights on varieties with morphisms, \emph{Compositio Math.} 89 (1993), 163--205.
+
+\bibitem[GOV]{GOV} T. Gauthier, Y. Okuyama and G. Vigny, Approximation of non-archimedean Lyapunov exponents and applications over global fields, \emph{Trans. Amer. Math. Soc.} 373 (2020), 8963--9011. Author version arXiv:1803.06859.
+
+\bibitem[I]{I} P. Ingram, The critical height is a moduli height, \emph{Duke Math. J.} 167 (2018), 1311--1346. Author version arXiv:1610.07904.
+
+\bibitem[JX]{JX} Z. Ji and J. Xie, Genus and gonality of small curves, dynamical uniform boundedness, and bifurcation, preprint arXiv:2607.12561v3 (2026).
+
+\bibitem[M]{M} J. Milnor, On Latt\`es maps, in \emph{Dynamics on the Riemann Sphere}, European Mathematical Society, 2006, 9--43. Author version arXiv:math/0402147.
+
+\end{thebibliography}
+
+\end{document}
